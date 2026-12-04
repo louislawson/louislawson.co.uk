@@ -74,9 +74,10 @@ for (const context of CONTEXTS) {
         await expect
           .poll(() =>
             page.evaluate(() => {
-              const { top, bottom } = document
-                .getElementById("projects")!
-                .getBoundingClientRect();
+              // The URL can change before the home page has rendered: keep polling until it has.
+              const projects = document.getElementById("projects");
+              if (!projects) return false;
+              const { top, bottom } = projects.getBoundingClientRect();
               return top < innerHeight && bottom > 0;
             }),
           )
