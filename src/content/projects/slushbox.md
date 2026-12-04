@@ -26,7 +26,6 @@ stack:
   - React Three Fiber
   - Vite
   - Vitest
-  - Zustand
   - Web Audio
   - Azure Static Web Apps
   - GitHub Actions
